@@ -1,0 +1,227 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+header {
+  background-color: #222;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 80px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #00bcd4;
+}
+
+section {
+  padding: 80px 100px;
+  text-align: center;
+}
+
+#home {
+  background: linear-gradient(135deg, #00bcd4, #4caf50);
+  color: white;
+  padding: 150px 50px;
+}
+
+#home h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+#home p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* flip */
+.profil-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.profil-card {
+  perspective: 1000px;
+  width: 250px;
+  height: 330px;
+  cursor: pointer;
+}
+
+.profil-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.profil-card.flipped .profil-inner {
+  transform: rotateY(180deg);
+}
+
+.profil-front, .profil-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  backface-visibility: hidden;
+  background: white;
+  padding: 20px;
+}
+
+.profil-front img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid #00bcd4;
+  margin-bottom: 10px;
+}
+
+.profil-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.profil-back h3 {
+  color: #00bcd4;
+  margin-bottom: 10px;
+}
+
+/* Our Work */
+#work {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.work-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.work-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+form button {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background-color: #0199ad;
+}
+
+/* Footer */
+footer {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 50px;
+}
+
+@media screen and (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 15px 30px;
+    text-align: center;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  section {
+    padding: 50px 20px;
+  }
+
+  #home h2 {
+    font-size: 28px;
+  }
+
+  #home p {
+    font-size: 16px;
+  }
+
+  .profil-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profil-card {
+    width: 80%;
+    height: 340px;
+  }
+
+  .profil-front img {
+    width: 120px;
+    height: 120px;
+  }
+}
